@@ -2,7 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-/* *,
+/*
+
+*,
 *::after,
 *::before {
   box-sizing: border-box;
@@ -47,3 +49,7 @@ body {
   background: var(--background);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* body {
+  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-gray-100;
+} */

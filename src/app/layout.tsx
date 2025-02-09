@@ -27,7 +27,15 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 text-gray-800 dark:text-gray-100">
+          <header className="py-4 text-center text-lg font-semibold bg-primary text-white">
+            Justin Calleja
+          </header>
+          <main className="container mx-auto px-4 py-8">{children}</main>
+          <footer className="py-4 text-center text-sm bg-secondary text-white">
+            © {new Date().getFullYear()} Astro Paper Next.js
+          </footer>
+        </div>
       </body>
     </html>
 
