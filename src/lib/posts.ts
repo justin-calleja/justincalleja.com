@@ -3,8 +3,10 @@ import fs from "node:fs";
 import path from "node:path";
 
 export const loadPost = (slug: string) => {
+	const fileName = slug.endsWith(".mdx") ? slug : `${slug}.mdx`;
+
 	return fs
-		.readFileSync(path.join(process.cwd(), "content", `${slug}.mdx`))
+		.readFileSync(path.join(process.cwd(), "content", fileName))
 		.toString();
 };
 
