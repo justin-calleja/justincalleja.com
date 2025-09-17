@@ -1,7 +1,9 @@
-import type { MDXComponents } from 'mdx/types'
- 
+import type { MDXComponents } from "mdx/types";
+import H1 from "./components/H1";
+
 export function useMDXComponents(components: MDXComponents): MDXComponents {
-  return {
-    ...components,
-  }
+    return {
+        h1: (props: any) => <H1 {...props} />,
+        ...components,
+    };
 }
