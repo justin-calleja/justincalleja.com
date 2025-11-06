@@ -1,0 +1,13 @@
+Hi Richard,
+
+At some point in this video (209. Missile Logic) you add 170 with 30 and end up with 210 instead of 200. Just leaving a note in case you want to correct this if you're re-recording this.
+
+Also, if you are re-recording, can you go in a bit more detail about the formulation of this equation (or a reference to an explanation)? I understand how it's calculated but not how you came up with it e.g. why "+ 180" here: ((angle_to_target - global_rotation) + 180) and then "- 180" at the end.The modulo operator - I understand what it is. Why it's 360 when we're dealing with max 0 to 180 or 0 to -180... I'm not sure. But I see we can end up exceeding 180  before modulo kicks in so I guess that makes sense.
+
+Another small note: probably best to add parens around the first 2 here: angle_to_target - global_rotation + 180As + should take priority over - afaik... but in any case, you seem to be calculating those 2 before adding the 180 in the examples anyway. The other pair of parens you can remove as the "," would indicate the end of the first arg to fmod. Talking about this in video at time 2:33 btw: fmod(angle_to_target - global_rotation + 180), 360) - 180
+
+... becomes:  fmod((angle_to_target - global_rotation) + 180, 360) - 180
+
+The e.g. at time 3:03 and 3:22 are correct afaict.
+
+At 4:43, there is the `abs` to figure out if you need to turn the other way. Won't we overshoot the player if we take the same turn_angle and change it's sign to turn the other way? In this particular case of angle_to_target = -150 and rocket global_rotation = 120; the rocket needs to turn a further +90 degrees to get to the player. Turn_angle is -270; which ok; we know via abs(-270) > 180 to "turn the other way" but by how much? The "90" answer makes an appearance during the calculation of turn_angle - but not sure what to abs for a general solution and not just one that satisfies this case.
